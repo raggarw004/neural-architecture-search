@@ -1,7 +1,7 @@
 # Neural Architecture Search
 
 A runnable evolutionary Neural Architecture Search project. It creates CNN
-architectures, trains each candidate on a Fashion-MNIST subset, ranks candidates,
+architectures, trains each candidate on a Fashion MNIST subset, ranks candidates,
 keeps the strongest architectures, and produces new candidates using mutation
 and crossover.
 
@@ -26,10 +26,10 @@ The best architecture and generation history are written to
 ## Main ideas
 
 - **Genome:** convolution channels, kernel sizes, batch normalization, dropout,
-  and hidden-layer size.
-- **Fitness:** validation accuracy with a small parameter-count penalty.
+  and hidden layer size.
+- **Fitness:** validation accuracy with a small parameter count penalty.
 - **Selection:** retain the strongest candidates.
 - **Evolution:** crossover and mutation create the next generation.
 
-This is a portfolio-scale educational implementation, not a distributed
+This is a portfolio scale educational implementation, not a distributed
 production NAS system.

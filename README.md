@@ -1,35 +1,35 @@
 # Neural Architecture Search
 
-A runnable evolutionary Neural Architecture Search project. It creates CNN
-architectures, trains each candidate on a Fashion MNIST subset, ranks candidates,
-keeps the strongest architectures, and produces new candidates using mutation
-and crossover.
+This project uses an evolutionary algorithm to find CNN architectures for
+Fashion MNIST. It trains a group of models on a subset of the dataset, keeps the
+best ones, and uses them to create the next generation.
 
-## Run
+## Getting started
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+source .venv/bin/activate # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 python main.py
 ```
 
-Faster demo:
+For a quick run with fewer models and training epochs
 
 ```bash
 python main.py --generations 2 --population 4 --epochs 1
 ```
 
-The best architecture and generation history are written to
+Fashion MNIST downloads automatically on the first run. The best architecture
+and the results from each generation are saved to
 `outputs/search_results.json`.
 
-## Main ideas
+## How it works
 
-- **Genome:** convolution channels, kernel sizes, batch normalization, dropout,
-  and hidden layer size.
-- **Fitness:** validation accuracy with a small parameter count penalty.
-- **Selection:** retain the strongest candidates.
-- **Evolution:** crossover and mutation create the next generation.
+The search varies the number of convolutional layers, channel counts, kernel
+sizes, batch normalization, dropout, and hidden layer size.
 
-This is a portfolio scale educational implementation, not a distributed
-production NAS system.
+Models are ranked by validation accuracy with a small penalty for having more
+parameters. The best architectures carry over to the next generation. Crossover
+combines settings from two architectures, while mutation changes one setting.
+
+This is a small learning project for exploring how evolutionary search works.
